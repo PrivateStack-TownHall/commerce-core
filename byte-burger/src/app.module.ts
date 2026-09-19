@@ -3,6 +3,12 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
+
+import { ActivitiesModule } from './observability/activities/activities.module';
+import { HealthModule } from './observability/health/health.module';
+import { MonitoringModule } from './observability/monitoring/monitoring.module';
+import { ResourcesModule } from './observability/resources/resources.module';
+import { StatsModule } from './observability/stats/stats.module';
 import { AuthModule } from './auth/auth.module';
 import { CategoriesModule } from './categories/categories.module';
 import { ProductsModule } from './products/products.module';
@@ -30,6 +36,12 @@ import { AuditLogsModule } from './audit-logs/audit-logs.module';
     PaymentsModule,
     OrderStatusHistoryModule,
     AuditLogsModule,
+
+    HealthModule,
+    StatsModule,
+    ActivitiesModule,
+    MonitoringModule,
+    ResourcesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -14,6 +14,8 @@ export class ProductImagesService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(dto: CreateProductImageDto) {
+    await this.ensureProductExists(dto.productId);
+
     const image = await this.prisma.productImage.create({
       data: {
         productId: dto.productId,
@@ -80,6 +82,14 @@ export class ProductImagesService {
   async update(id: number, dto: UpdateProductImageDto) {
     await this.findOne(id);
 
+    // Some applications don't expose productId on the update DTO; when they
+    // do, moving an image to another product is validated the same way.
+    const nextProductId = (dto as { productId?: number }).productId;
+
+    if (nextProductId) {
+      await this.ensureProductExists(nextProductId);
+    }
+
     const image = await this.prisma.productImage.update({
       where: {
         id,
@@ -111,5 +121,23 @@ export class ProductImagesService {
     return {
       message: 'Burger image deleted successfully',
     };
+  }
+
+  /**
+   * The database is shared with the other commerce-core applications, so a
+   * productId that exists may still belong to another one. Both cases answer
+   * 404 instead of failing on a foreign key.
+   */
+  private async ensureProductExists(productId: number) {
+    const product = await this.prisma.product.findFirst({
+      where: {
+        id: productId,
+        appType: AppType.BURGER,
+      },
+    });
+
+    if (!product) {
+      throw new NotFoundException('Burger not found');
+    }
   }
 }
