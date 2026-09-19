@@ -20,7 +20,7 @@ export class CartService {
   ) {}
 
   async create(userId: number, dto: CreateCartDto) {
-    const product = await this.prisma.product.findUnique({
+    const product = await this.prisma.product.findFirst({
       where: {
         id: dto.productId,
         appType: AppType.MART,
