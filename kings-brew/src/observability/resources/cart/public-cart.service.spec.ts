@@ -1,14 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { PublicCartService } from './public-cart.service';
+import { byProduct } from '../../../common/scope/app-scope';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 describe('PublicCartService', () => {
   let service: PublicCartService;
-  let prisma: { cartItem: { findMany: jest.Mock; findUnique: jest.Mock } };
+  let prisma: { cartItem: { findMany: jest.Mock; findFirst: jest.Mock } };
 
   beforeEach(async () => {
-    prisma = { cartItem: { findMany: jest.fn(), findUnique: jest.fn() } };
+    prisma = { cartItem: { findMany: jest.fn(), findFirst: jest.fn() } };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [PublicCartService, { provide: PrismaService, useValue: prisma }],
@@ -35,7 +36,7 @@ describe('PublicCartService', () => {
   });
 
   it('findOne returns { data: null } when the item does not exist (never throws)', async () => {
-    prisma.cartItem.findUnique.mockResolvedValue(null);
+    prisma.cartItem.findFirst.mockResolvedValue(null);
 
     const result = await service.findOne(999);
 
@@ -44,10 +45,25 @@ describe('PublicCartService', () => {
 
   it('findOne returns the item wrapped in { data } when it exists', async () => {
     const item = { id: 1, userId: 1 };
-    prisma.cartItem.findUnique.mockResolvedValue(item);
+    prisma.cartItem.findFirst.mockResolvedValue(item);
 
     const result = await service.findOne(1);
 
     expect(result).toEqual({ data: item });
+  });
+
+  it('only reads rows belonging to this application', async () => {
+    prisma.cartItem.findMany.mockResolvedValue([]);
+    prisma.cartItem.findFirst.mockResolvedValue(null);
+
+    await service.findAll();
+    await service.findOne(1);
+
+    expect(prisma.cartItem.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byProduct }),
+    );
+    expect(prisma.cartItem.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ id: 1, ...byProduct }) }),
+    );
   });
 });

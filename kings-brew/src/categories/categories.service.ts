@@ -42,7 +42,7 @@ export class CategoriesService {
   }
 
   async findOne(id: number) {
-    const category = await this.prisma.category.findUnique({
+    const category = await this.prisma.category.findFirst({
       where: {
         id,
         appType: AppType.COFFEE,

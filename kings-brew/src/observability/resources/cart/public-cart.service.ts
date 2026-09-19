@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
+import { byProduct } from '../../../common/scope/app-scope';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
@@ -8,6 +9,8 @@ export class PublicCartService {
 
   async findAll() {
     const data = await this.prisma.cartItem.findMany({
+      where: byProduct,
+
       include: {
         user: {
           select: {
@@ -41,9 +44,10 @@ export class PublicCartService {
   }
 
   async findOne(id: number) {
-    const data = await this.prisma.cartItem.findUnique({
+    const data = await this.prisma.cartItem.findFirst({
       where: {
         id,
+        ...byProduct,
       },
 
       include: {

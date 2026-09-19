@@ -4,7 +4,10 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { HealthService } from './health.service';
 
-import { SwaggerSuccess } from '../../common/swagger/swagger-response';
+import {
+  SwaggerInternalServerError,
+  SwaggerSuccess,
+} from '../../common/swagger/swagger-response';
 
 @ApiTags('Health')
 @Controller('health')
@@ -12,6 +15,7 @@ export class HealthController {
   constructor(private readonly healthService: HealthService) {}
 
   @Get()
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get application health status',
   })

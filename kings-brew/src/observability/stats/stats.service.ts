@@ -1,5 +1,12 @@
 import { Injectable } from '@nestjs/common';
 
+import {
+  APP_TYPE,
+  byOrder,
+  byOrderItems,
+  byProduct,
+  productScope,
+} from '../../common/scope/app-scope';
 import { PrismaService } from '../../prisma/prisma.service';
 
 import { StatsResponseDto } from './dto/stats-response.dto';
@@ -8,6 +15,10 @@ import { StatsResponseDto } from './dto/stats-response.dto';
 export class StatsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /**
+   * Counts for this application only. The database is shared with the other
+   * commerce-core backends, so every query is scoped — see app-scope.ts.
+   */
   async getStats(): Promise<StatsResponseDto> {
     const [
       totalProducts,
@@ -28,54 +39,80 @@ export class StatsService {
       successPayments,
       failedPayments,
     ] = await Promise.all([
-      this.prisma.product.count(),
+      this.prisma.product.count({
+        where: productScope,
+      }),
 
       this.prisma.product.count({
         where: {
+          ...productScope,
           isActive: true,
         },
       }),
 
-      this.prisma.category.count(),
+      this.prisma.category.count({
+        where: productScope,
+      }),
 
-      this.prisma.productImage.count(),
+      this.prisma.productImage.count({
+        where: byProduct,
+      }),
 
-      this.prisma.review.count(),
+      this.prisma.review.count({
+        where: byProduct,
+      }),
 
-      this.prisma.order.count(),
+      this.prisma.order.count({
+        where: byOrderItems,
+      }),
 
-      this.prisma.favorite.count(),
+      this.prisma.favorite.count({
+        where: byProduct,
+      }),
 
-      this.prisma.payment.count(),
+      this.prisma.payment.count({
+        where: byOrder,
+      }),
 
       this.prisma.review.aggregate({
+        where: byProduct,
+
         _avg: {
           rating: true,
         },
       }),
 
       this.prisma.product.findFirst({
+        where: productScope,
+
         orderBy: {
           createdAt: 'desc',
         },
+
         select: {
           createdAt: true,
         },
       }),
 
       this.prisma.review.findFirst({
+        where: byProduct,
+
         orderBy: {
           createdAt: 'desc',
         },
+
         select: {
           createdAt: true,
         },
       }),
 
       this.prisma.order.findFirst({
+        where: byOrderItems,
+
         orderBy: {
           createdAt: 'desc',
         },
+
         select: {
           createdAt: true,
         },
@@ -83,30 +120,35 @@ export class StatsService {
 
       this.prisma.order.count({
         where: {
+          ...byOrderItems,
           status: 'PENDING',
         },
       }),
 
       this.prisma.order.count({
         where: {
+          ...byOrderItems,
           status: 'COMPLETED',
         },
       }),
 
       this.prisma.order.count({
         where: {
+          ...byOrderItems,
           status: 'CANCELLED',
         },
       }),
 
       this.prisma.payment.count({
         where: {
+          ...byOrder,
           status: 'SUCCESS',
         },
       }),
 
       this.prisma.payment.count({
         where: {
+          ...byOrder,
           status: 'FAILED',
         },
       }),
@@ -115,7 +157,7 @@ export class StatsService {
     return {
       application: {
         name: 'Kings Brew',
-        type: 'COFFEE',
+        type: APP_TYPE,
       },
 
       products: {

@@ -4,7 +4,10 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { ActivitiesService } from './activities.service';
 
-import { SwaggerSuccess } from '../../common/swagger/swagger-response';
+import {
+  SwaggerInternalServerError,
+  SwaggerSuccess,
+} from '../../common/swagger/swagger-response';
 
 @ApiTags('Activities')
 @Controller('activities')
@@ -12,6 +15,7 @@ export class ActivitiesController {
   constructor(private readonly activitiesService: ActivitiesService) {}
 
   @Get()
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get latest activities',
   })

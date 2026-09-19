@@ -2,6 +2,12 @@ import { Test, TestingModule } from '@nestjs/testing';
 
 import { StatsService } from './stats.service';
 import { PrismaService } from '../../prisma/prisma.service';
+import {
+  byOrder,
+  byOrderItems,
+  byProduct,
+  productScope,
+} from '../../common/scope/app-scope';
 
 describe('StatsService', () => {
   let service: StatsService;
@@ -105,5 +111,44 @@ describe('StatsService', () => {
     const result = await service.getStats();
 
     expect(result.latest).toEqual({ product: null, review: null, order: null });
+  });
+
+  it('scopes every count to this application, since the database is shared', async () => {
+    await service.getStats();
+
+    // Products and categories carry appType themselves.
+    expect(prisma.product.count).toHaveBeenCalledWith({ where: productScope });
+    expect(prisma.category.count).toHaveBeenCalledWith({ where: productScope });
+
+    // Rows hanging off a product are reached through it.
+    expect(prisma.productImage.count).toHaveBeenCalledWith({ where: byProduct });
+    expect(prisma.review.count).toHaveBeenCalledWith({ where: byProduct });
+    expect(prisma.favorite.count).toHaveBeenCalledWith({ where: byProduct });
+
+    // Orders through their items, payments through their order.
+    expect(prisma.order.count).toHaveBeenCalledWith({ where: byOrderItems });
+    expect(prisma.payment.count).toHaveBeenCalledWith({ where: byOrder });
+
+    // Averages and "latest" timestamps too.
+    expect(prisma.review.aggregate).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byProduct }),
+    );
+    expect(prisma.product.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: productScope }),
+    );
+    expect(prisma.order.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byOrderItems }),
+    );
+  });
+
+  it('keeps the status filters inside the application scope', async () => {
+    await service.getStats();
+
+    expect(prisma.order.count).toHaveBeenCalledWith({
+      where: { ...byOrderItems, status: 'PENDING' },
+    });
+    expect(prisma.payment.count).toHaveBeenCalledWith({
+      where: { ...byOrder, status: 'SUCCESS' },
+    });
   });
 });

@@ -2,6 +2,12 @@ import { Test, TestingModule } from '@nestjs/testing';
 
 import { ActivitiesService } from './activities.service';
 import { PrismaService } from '../../prisma/prisma.service';
+import {
+  byOrder,
+  byOrderItems,
+  byProduct,
+  productScope,
+} from '../../common/scope/app-scope';
 
 describe('ActivitiesService', () => {
   let service: ActivitiesService;
@@ -73,5 +79,31 @@ describe('ActivitiesService', () => {
     expect(result[1].type).toBe('ORDER_CREATED');
     expect(result[2].type).toBe('PRODUCT_CREATED');
     expect(result[0].application).toBe('Kings Brew');
+  });
+
+  it('only lists events of this application, since the database is shared', async () => {
+    await service.getActivities();
+
+    expect(prisma.product.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: productScope }),
+    );
+    expect(prisma.category.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: productScope }),
+    );
+    expect(prisma.productImage.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byProduct }),
+    );
+    expect(prisma.review.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byProduct }),
+    );
+    expect(prisma.favorite.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byProduct }),
+    );
+    expect(prisma.order.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byOrderItems }),
+    );
+    expect(prisma.payment.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: byOrder }),
+    );
   });
 });

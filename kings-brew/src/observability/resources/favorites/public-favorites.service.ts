@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
+import { byProduct } from '../../../common/scope/app-scope';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
@@ -8,6 +9,8 @@ export class PublicFavoritesService {
 
   async findAll() {
     const data = await this.prisma.favorite.findMany({
+      where: byProduct,
+
       include: {
         user: {
           select: {
@@ -41,9 +44,10 @@ export class PublicFavoritesService {
   }
 
   async findOne(id: number) {
-    const data = await this.prisma.favorite.findUnique({
+    const data = await this.prisma.favorite.findFirst({
       where: {
         id,
+        ...byProduct,
       },
 
       include: {

@@ -1,5 +1,11 @@
 import { Injectable } from '@nestjs/common';
 
+import {
+  byOrder,
+  byOrderItems,
+  byProduct,
+  productScope,
+} from '../../common/scope/app-scope';
 import { PrismaService } from '../../prisma/prisma.service';
 
 import { ActivityResponseDto } from './dto/activity-response.dto';
@@ -8,6 +14,10 @@ import { ActivityResponseDto } from './dto/activity-response.dto';
 export class ActivitiesService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /**
+   * Recent events of this application only — the database is shared with the
+   * other commerce-core backends, so each query is scoped (see app-scope.ts).
+   */
   async getActivities(): Promise<ActivityResponseDto[]> {
     const [
       latestProducts,
@@ -19,6 +29,8 @@ export class ActivitiesService {
       latestFavorites,
     ] = await Promise.all([
       this.prisma.product.findMany({
+        where: productScope,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -26,6 +38,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.category.findMany({
+        where: productScope,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -33,6 +47,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.productImage.findMany({
+        where: byProduct,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -40,6 +56,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.review.findMany({
+        where: byProduct,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -47,6 +65,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.order.findMany({
+        where: byOrderItems,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -54,6 +74,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.payment.findMany({
+        where: byOrder,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',
@@ -61,6 +83,8 @@ export class ActivitiesService {
       }),
 
       this.prisma.favorite.findMany({
+        where: byProduct,
+
         take: 5,
         orderBy: {
           createdAt: 'desc',

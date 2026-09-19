@@ -4,7 +4,10 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { MonitoringService } from './monitoring.service';
 
-import { SwaggerSuccess } from '../../common/swagger/swagger-response';
+import {
+  SwaggerInternalServerError,
+  SwaggerSuccess,
+} from '../../common/swagger/swagger-response';
 
 @ApiTags('Monitoring')
 @Controller('monitoring')
@@ -12,6 +15,7 @@ export class MonitoringController {
   constructor(private readonly monitoringService: MonitoringService) {}
 
   @Get()
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get application monitoring information',
   })

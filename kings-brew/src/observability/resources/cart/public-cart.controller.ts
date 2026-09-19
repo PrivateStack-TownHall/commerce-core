@@ -4,7 +4,10 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { PublicCartService } from './public-cart.service';
 
-import { SwaggerSuccess } from '../../../common/swagger/swagger-response';
+import {
+  SwaggerInternalServerError,
+  SwaggerSuccess,
+} from '../../../common/swagger/swagger-response';
 
 @ApiTags('Public Cart')
 @Controller('public/cart')
@@ -12,9 +15,10 @@ export class PublicCartController {
   constructor(private readonly publicCartService: PublicCartService) {}
 
   @Get()
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get all public cart items',
-    description: 'Unauthenticated, unscoped list across every user (dashboard/demo use).',
+    description: 'Unauthenticated list for dashboard use. Scoped to this application: rows of the other commerce-core applications are never returned.',
   })
   @SwaggerSuccess({
     success: true,
@@ -41,9 +45,10 @@ export class PublicCartController {
   }
 
   @Get(':id')
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get public cart item by id',
-    description: 'Returns { data: null } instead of a 404 when the id does not exist.',
+    description: 'Returns { data: null } when the id does not exist or belongs to another application.',
   })
   @SwaggerSuccess({
     success: true,

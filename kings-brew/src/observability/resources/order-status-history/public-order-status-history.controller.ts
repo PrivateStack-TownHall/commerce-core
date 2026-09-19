@@ -4,7 +4,10 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { PublicOrderStatusHistoryService } from './public-order-status-history.service';
 
-import { SwaggerSuccess } from '../../../common/swagger/swagger-response';
+import {
+  SwaggerInternalServerError,
+  SwaggerSuccess,
+} from '../../../common/swagger/swagger-response';
 
 @ApiTags('Public Order Status History')
 @Controller('public/order-status-history')
@@ -14,9 +17,10 @@ export class PublicOrderStatusHistoryController {
   ) {}
 
   @Get()
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get all public order status histories',
-    description: 'Unauthenticated, unscoped list across every user (dashboard/demo use).',
+    description: 'Unauthenticated list for dashboard use. Scoped to this application: rows of the other commerce-core applications are never returned.',
   })
   @SwaggerSuccess({
     success: true,
@@ -43,9 +47,10 @@ export class PublicOrderStatusHistoryController {
   }
 
   @Get(':id')
+  @SwaggerInternalServerError()
   @ApiOperation({
     summary: 'Get public order status history by id',
-    description: 'Returns { data: null } instead of a 404 when the id does not exist.',
+    description: 'Returns { data: null } when the id does not exist or belongs to another application.',
   })
   @SwaggerSuccess({
     success: true,

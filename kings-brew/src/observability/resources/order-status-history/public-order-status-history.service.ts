@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
+import { byOrder } from '../../../common/scope/app-scope';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
@@ -8,6 +9,8 @@ export class PublicOrderStatusHistoryService {
 
   async findAll() {
     const data = await this.prisma.orderStatusHistory.findMany({
+      where: byOrder,
+
       include: {
         order: {
           include: {
@@ -48,9 +51,10 @@ export class PublicOrderStatusHistoryService {
   }
 
   async findOne(id: number) {
-    const data = await this.prisma.orderStatusHistory.findUnique({
+    const data = await this.prisma.orderStatusHistory.findFirst({
       where: {
         id,
+        ...byOrder,
       },
 
       include: {
