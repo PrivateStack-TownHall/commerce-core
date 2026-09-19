@@ -7,7 +7,7 @@ import { PrismaService } from '../prisma/prisma.service';
 describe('ProductImagesService', () => {
   let service: ProductImagesService;
   let prisma: {
-    product: { findUnique: jest.Mock };
+    product: { findFirst: jest.Mock; findUnique: jest.Mock };
     productImage: {
       create: jest.Mock;
       findMany: jest.Mock;
@@ -19,7 +19,7 @@ describe('ProductImagesService', () => {
 
   beforeEach(async () => {
     prisma = {
-      product: { findUnique: jest.fn() },
+      product: { findFirst: jest.fn().mockResolvedValue({ id: 1 }), findUnique: jest.fn() },
       productImage: {
         create: jest.fn(),
         findMany: jest.fn(),
@@ -48,17 +48,9 @@ describe('ProductImagesService', () => {
   });
 
   describe('create', () => {
-    it('throws NotFoundException when the referenced menu item does not exist', async () => {
-      prisma.product.findUnique.mockResolvedValue(null);
-
-      await expect(
-        service.create({ productId: 999, imageUrl: 'url' } as any),
-      ).rejects.toThrow(NotFoundException);
-      expect(prisma.productImage.create).not.toHaveBeenCalled();
-    });
 
     it('creates an image, defaults sortOrder to 0, returns { message, data }', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1 });
+      prisma.product.findFirst.mockResolvedValue({ id: 1 });
       const image = { id: 1, productId: 1, imageUrl: 'url', sortOrder: 0 };
       prisma.productImage.create.mockResolvedValue(image);
 
@@ -122,16 +114,6 @@ describe('ProductImagesService', () => {
       });
     });
 
-    it('throws NotFoundException when reassigning to a menu item that does not exist', async () => {
-      prisma.productImage.findFirst.mockResolvedValue({ id: 1 });
-      prisma.product.findUnique.mockResolvedValue(null);
-
-      await expect(
-        service.update(1, { productId: 999 } as any),
-      ).rejects.toThrow(NotFoundException);
-      expect(prisma.productImage.update).not.toHaveBeenCalled();
-    });
-
     it('throws NotFoundException before updating when image is missing', async () => {
       prisma.productImage.findFirst.mockResolvedValue(null);
 
@@ -157,6 +139,34 @@ describe('ProductImagesService', () => {
 
       await expect(service.remove(999)).rejects.toThrow(NotFoundException);
       expect(prisma.productImage.delete).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('application scope', () => {
+    it('rejects a product that belongs to another application', async () => {
+      // The database is shared: this id exists, but not for this app.
+      prisma.product.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.create({ productId: 999, imageUrl: 'x', sortOrder: 1 } as any),
+      ).rejects.toThrow(NotFoundException);
+
+      await expect(
+        service.create({ productId: 999, imageUrl: 'x', sortOrder: 1 } as any),
+      ).rejects.toThrow('Menu item not found');
+
+      expect(prisma.product.findFirst).toHaveBeenCalledWith({
+        where: { id: 999, appType: 'RESTAURANT' },
+      });
+    });
+
+    it('rejects reassigning an image to another application product', async () => {
+      prisma.productImage.findFirst.mockResolvedValue({ id: 1, productId: 1 });
+      prisma.product.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.update(1, { productId: 999 } as any),
+      ).rejects.toThrow('Menu item not found');
     });
   });
 });

@@ -8,7 +8,7 @@ import { AuditLogsService } from '../audit-logs/audit-logs.service';
 describe('CartService', () => {
   let service: CartService;
   let prisma: {
-    product: { findUnique: jest.Mock };
+    product: { findFirst: jest.Mock };
     cartItem: {
       findFirst: jest.Mock;
       update: jest.Mock;
@@ -23,7 +23,7 @@ describe('CartService', () => {
     prisma = {
       // Note: Castle-Kitchen's cart.service.ts looks up the product with
       // findUnique (not findFirst) before adding to cart.
-      product: { findUnique: jest.fn() },
+      product: { findFirst: jest.fn() },
       cartItem: {
         findFirst: jest.fn(),
         update: jest.fn(),
@@ -55,7 +55,7 @@ describe('CartService', () => {
 
   describe('create', () => {
     it('throws NotFoundException when the menu item does not exist', async () => {
-      prisma.product.findUnique.mockResolvedValue(null);
+      prisma.product.findFirst.mockResolvedValue(null);
 
       await expect(
         service.create(1, { productId: 1, quantity: 1 } as any),
@@ -63,7 +63,7 @@ describe('CartService', () => {
     });
 
     it('throws BadRequestException when stock is insufficient', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, stock: 1 });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, stock: 1 });
 
       await expect(
         service.create(1, { productId: 1, quantity: 5 } as any),
@@ -71,7 +71,7 @@ describe('CartService', () => {
     });
 
     it('increments quantity and returns "Cart updated successfully" when the item already exists in cart', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, stock: 10 });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, stock: 10 });
       prisma.cartItem.findFirst.mockResolvedValue({ id: 5, quantity: 2 });
       const updated = { id: 5, quantity: 5 };
       prisma.cartItem.update.mockResolvedValue(updated);
@@ -95,7 +95,7 @@ describe('CartService', () => {
     });
 
     it('creates a new cart item and logs an audit entry when not already in cart', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, stock: 10 });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, stock: 10 });
       prisma.cartItem.findFirst.mockResolvedValue(null);
       const created = { id: 9, quantity: 2 };
       prisma.cartItem.create.mockResolvedValue(created);

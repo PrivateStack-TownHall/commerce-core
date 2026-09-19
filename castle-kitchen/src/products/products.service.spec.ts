@@ -10,7 +10,7 @@ describe('ProductsService', () => {
     product: {
       create: jest.Mock;
       findMany: jest.Mock;
-      findUnique: jest.Mock;
+      findFirst: jest.Mock;
       update: jest.Mock;
       delete: jest.Mock;
       count: jest.Mock;
@@ -22,7 +22,7 @@ describe('ProductsService', () => {
       product: {
         create: jest.fn(),
         findMany: jest.fn(),
-        findUnique: jest.fn(),
+        findFirst: jest.fn(),
         update: jest.fn(),
         delete: jest.fn(),
         count: jest.fn(),
@@ -134,7 +134,7 @@ describe('ProductsService', () => {
 
   describe('findOne', () => {
     it('returns { data } with price converted to Number', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, price: '150000' });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, price: '150000' });
 
       const result = await service.findOne(1);
 
@@ -142,7 +142,7 @@ describe('ProductsService', () => {
     });
 
     it('throws NotFoundException when menu item does not exist', async () => {
-      prisma.product.findUnique.mockResolvedValue(null);
+      prisma.product.findFirst.mockResolvedValue(null);
 
       await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
     });
@@ -150,7 +150,7 @@ describe('ProductsService', () => {
 
   describe('update', () => {
     it('updates and returns { message, data }', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, price: '150000' });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, price: '150000' });
       prisma.product.update.mockResolvedValue({
         id: 1,
         price: '180000',
@@ -164,7 +164,7 @@ describe('ProductsService', () => {
     });
 
     it('throws NotFoundException before updating when menu item is missing', async () => {
-      prisma.product.findUnique.mockResolvedValue(null);
+      prisma.product.findFirst.mockResolvedValue(null);
 
       await expect(service.update(999, {} as any)).rejects.toThrow(
         NotFoundException,
@@ -175,7 +175,7 @@ describe('ProductsService', () => {
 
   describe('remove', () => {
     it('deletes and returns only { message }', async () => {
-      prisma.product.findUnique.mockResolvedValue({ id: 1, price: '150000' });
+      prisma.product.findFirst.mockResolvedValue({ id: 1, price: '150000' });
       prisma.product.delete.mockResolvedValue({ id: 1 });
 
       const result = await service.remove(1);
@@ -184,7 +184,7 @@ describe('ProductsService', () => {
     });
 
     it('throws NotFoundException before deleting when menu item is missing', async () => {
-      prisma.product.findUnique.mockResolvedValue(null);
+      prisma.product.findFirst.mockResolvedValue(null);
 
       await expect(service.remove(999)).rejects.toThrow(NotFoundException);
       expect(prisma.product.delete).not.toHaveBeenCalled();
