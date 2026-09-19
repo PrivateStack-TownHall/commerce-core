@@ -10,7 +10,7 @@ describe('CategoriesService', () => {
     category: {
       create: jest.Mock;
       findMany: jest.Mock;
-      findUnique: jest.Mock;
+      findFirst: jest.Mock;
       update: jest.Mock;
       delete: jest.Mock;
     };
@@ -21,7 +21,7 @@ describe('CategoriesService', () => {
       category: {
         create: jest.fn(),
         findMany: jest.fn(),
-        findUnique: jest.fn(),
+        findFirst: jest.fn(),
         update: jest.fn(),
         delete: jest.fn(),
       },
@@ -97,7 +97,7 @@ describe('CategoriesService', () => {
   describe('findOne', () => {
     it('returns the category wrapped in { data }', async () => {
       const category = { id: 1, name: 'Electronics' };
-      prisma.category.findUnique.mockResolvedValue(category);
+      prisma.category.findFirst.mockResolvedValue(category);
 
       const result = await service.findOne(1);
 
@@ -105,7 +105,7 @@ describe('CategoriesService', () => {
     });
 
     it('throws NotFoundException when category does not exist', async () => {
-      prisma.category.findUnique.mockResolvedValue(null);
+      prisma.category.findFirst.mockResolvedValue(null);
 
       await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
     });
@@ -113,7 +113,7 @@ describe('CategoriesService', () => {
 
   describe('update', () => {
     it('updates and returns { message, data }', async () => {
-      prisma.category.findUnique.mockResolvedValue({
+      prisma.category.findFirst.mockResolvedValue({
         id: 1,
         name: 'Electronics',
       });
@@ -129,7 +129,7 @@ describe('CategoriesService', () => {
     });
 
     it('throws NotFoundException before updating when category is missing', async () => {
-      prisma.category.findUnique.mockResolvedValue(null);
+      prisma.category.findFirst.mockResolvedValue(null);
 
       await expect(service.update(999, { name: 'x' } as any)).rejects.toThrow(
         NotFoundException,
@@ -140,7 +140,7 @@ describe('CategoriesService', () => {
 
   describe('remove', () => {
     it('deletes and returns only { message }', async () => {
-      prisma.category.findUnique.mockResolvedValue({
+      prisma.category.findFirst.mockResolvedValue({
         id: 1,
         name: 'Electronics',
       });
@@ -155,7 +155,7 @@ describe('CategoriesService', () => {
     });
 
     it('throws NotFoundException before deleting when category is missing', async () => {
-      prisma.category.findUnique.mockResolvedValue(null);
+      prisma.category.findFirst.mockResolvedValue(null);
 
       await expect(service.remove(999)).rejects.toThrow(NotFoundException);
       expect(prisma.category.delete).not.toHaveBeenCalled();

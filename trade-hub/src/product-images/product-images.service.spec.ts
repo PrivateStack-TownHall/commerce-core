@@ -7,6 +7,7 @@ import { PrismaService } from '../prisma/prisma.service';
 describe('ProductImagesService', () => {
   let service: ProductImagesService;
   let prisma: {
+    product: { findFirst: jest.Mock };
     productImage: {
       create: jest.Mock;
       findMany: jest.Mock;
@@ -18,6 +19,7 @@ describe('ProductImagesService', () => {
 
   beforeEach(async () => {
     prisma = {
+      product: { findFirst: jest.fn().mockResolvedValue({ id: 1 }) },
       productImage: {
         create: jest.fn(),
         findMany: jest.fn(),
@@ -134,6 +136,34 @@ describe('ProductImagesService', () => {
 
       await expect(service.remove(999)).rejects.toThrow(NotFoundException);
       expect(prisma.productImage.delete).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('application scope', () => {
+    it('rejects a product that belongs to another application', async () => {
+      // The database is shared: this id exists, but not for this app.
+      prisma.product.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.create({ productId: 999, imageUrl: 'x', sortOrder: 1 } as any),
+      ).rejects.toThrow(NotFoundException);
+
+      await expect(
+        service.create({ productId: 999, imageUrl: 'x', sortOrder: 1 } as any),
+      ).rejects.toThrow('Catalog item not found');
+
+      expect(prisma.product.findFirst).toHaveBeenCalledWith({
+        where: { id: 999, appType: 'ECOMMERCE' },
+      });
+    });
+
+    it('rejects reassigning an image to another application product', async () => {
+      prisma.productImage.findFirst.mockResolvedValue({ id: 1, productId: 1 });
+      prisma.product.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.update(1, { productId: 999 } as any),
+      ).rejects.toThrow('Catalog item not found');
     });
   });
 });
