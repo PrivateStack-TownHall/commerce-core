@@ -35,7 +35,7 @@ export class ActivitiesController {
         id: 'product-5',
         type: 'PRODUCT_CREATED',
         entity: 'Product',
-        title: 'Espresso',
+        title: 'Mechanical Keyboard',
         description: 'New product created',
         createdAt: '2026-06-18T00:00:00.000Z',
         application: 'Trade Hub',
