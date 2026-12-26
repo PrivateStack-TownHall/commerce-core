@@ -32,8 +32,8 @@ export class PublicFavoritesController {
         user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
         product: {
           id: 1,
-          name: 'Espresso',
-          description: 'Strong espresso shot',
+          name: 'Classic Cheese Burger',
+          description: 'Juicy beef patty with melted cheddar',
           price: 25000,
           stock: 100,
           isActive: true,
@@ -60,8 +60,8 @@ export class PublicFavoritesController {
       user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
       product: {
         id: 1,
-        name: 'Espresso',
-        description: 'Strong espresso shot',
+        name: 'Classic Cheese Burger',
+        description: 'Juicy beef patty with melted cheddar',
         price: 25000,
         stock: 100,
         isActive: true,
