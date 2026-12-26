@@ -1,12 +1,23 @@
 import { AppType } from '@prisma/client';
 
 export async function seedCoffees(prisma: any) {
+  const existingProducts = await prisma.product.count({ where: { appType: AppType.COFFEE } });
+  if (existingProducts > 0) return;
+
+  const categories = await prisma.category.findMany({
+    where: { appType: AppType.COFFEE },
+    orderBy: { id: 'asc' },
+  });
+  if (!categories.length) return;
+  const catIndexMap: Record<number, number> = {"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6};
+  const resolveCategoryId = (rawId: number) => categories[catIndexMap[rawId] % categories.length].id;
+
   await prisma.product.createMany({
     data: [
       // Espresso Based (Category 1)
 
       {
-        categoryId: 1,
+        categoryId: resolveCategoryId(1),
         appType: AppType.COFFEE,
         name: 'Espresso',
         description: 'Strong espresso shot',
@@ -14,7 +25,7 @@ export async function seedCoffees(prisma: any) {
         stock: 120,
       },
       {
-        categoryId: 1,
+        categoryId: resolveCategoryId(1),
         appType: AppType.COFFEE,
         name: 'Double Espresso',
         description: 'Double shot espresso',
@@ -22,7 +33,7 @@ export async function seedCoffees(prisma: any) {
         stock: 100,
       },
       {
-        categoryId: 1,
+        categoryId: resolveCategoryId(1),
         appType: AppType.COFFEE,
         name: 'Americano',
         description: 'Espresso with hot water',
@@ -30,7 +41,7 @@ export async function seedCoffees(prisma: any) {
         stock: 110,
       },
       {
-        categoryId: 1,
+        categoryId: resolveCategoryId(1),
         appType: AppType.COFFEE,
         name: 'Long Black',
         description: 'Australian style black coffee',
@@ -38,7 +49,7 @@ export async function seedCoffees(prisma: any) {
         stock: 90,
       },
       {
-        categoryId: 1,
+        categoryId: resolveCategoryId(1),
         appType: AppType.COFFEE,
         name: 'Ristretto',
         description: 'Short concentrated espresso',
@@ -49,7 +60,7 @@ export async function seedCoffees(prisma: any) {
       // Milk Based (Category 2)
 
       {
-        categoryId: 2,
+        categoryId: resolveCategoryId(2),
         appType: AppType.COFFEE,
         name: 'Cappuccino',
         description: 'Classic cappuccino',
@@ -57,7 +68,7 @@ export async function seedCoffees(prisma: any) {
         stock: 100,
       },
       {
-        categoryId: 2,
+        categoryId: resolveCategoryId(2),
         appType: AppType.COFFEE,
         name: 'Cafe Latte',
         description: 'Smooth milk coffee',
@@ -65,7 +76,7 @@ export async function seedCoffees(prisma: any) {
         stock: 95,
       },
       {
-        categoryId: 2,
+        categoryId: resolveCategoryId(2),
         appType: AppType.COFFEE,
         name: 'Flat White',
         description: 'Australian favorite',
@@ -73,7 +84,7 @@ export async function seedCoffees(prisma: any) {
         stock: 85,
       },
       {
-        categoryId: 2,
+        categoryId: resolveCategoryId(2),
         appType: AppType.COFFEE,
         name: 'Piccolo Latte',
         description: 'Small latte with rich flavor',
@@ -81,7 +92,7 @@ export async function seedCoffees(prisma: any) {
         stock: 70,
       },
       {
-        categoryId: 2,
+        categoryId: resolveCategoryId(2),
         appType: AppType.COFFEE,
         name: 'Macchiato',
         description: 'Espresso with milk foam',
@@ -92,7 +103,7 @@ export async function seedCoffees(prisma: any) {
       // Cold Coffee (Category 3)
 
       {
-        categoryId: 3,
+        categoryId: resolveCategoryId(3),
         appType: AppType.COFFEE,
         name: 'Cold Brew',
         description: 'Slow brewed cold coffee',
@@ -100,7 +111,7 @@ export async function seedCoffees(prisma: any) {
         stock: 70,
       },
       {
-        categoryId: 3,
+        categoryId: resolveCategoryId(3),
         appType: AppType.COFFEE,
         name: 'Vanilla Cold Brew',
         description: 'Cold brew with vanilla',
@@ -108,7 +119,7 @@ export async function seedCoffees(prisma: any) {
         stock: 65,
       },
       {
-        categoryId: 3,
+        categoryId: resolveCategoryId(3),
         appType: AppType.COFFEE,
         name: 'Coconut Cold Brew',
         description: 'Cold brew with coconut milk',
@@ -116,7 +127,7 @@ export async function seedCoffees(prisma: any) {
         stock: 60,
       },
       {
-        categoryId: 3,
+        categoryId: resolveCategoryId(3),
         appType: AppType.COFFEE,
         name: 'Iced Latte',
         description: 'Refreshing iced latte',
@@ -124,7 +135,7 @@ export async function seedCoffees(prisma: any) {
         stock: 90,
       },
       {
-        categoryId: 3,
+        categoryId: resolveCategoryId(3),
         appType: AppType.COFFEE,
         name: 'Iced Mocha',
         description: 'Chocolate iced coffee',
@@ -135,7 +146,7 @@ export async function seedCoffees(prisma: any) {
       // Signature Coffee (Category 4)
 
       {
-        categoryId: 4,
+        categoryId: resolveCategoryId(4),
         appType: AppType.COFFEE,
         name: 'Kings Brew Signature',
         description: 'House signature blend',
@@ -143,7 +154,7 @@ export async function seedCoffees(prisma: any) {
         stock: 50,
       },
       {
-        categoryId: 4,
+        categoryId: resolveCategoryId(4),
         appType: AppType.COFFEE,
         name: 'Brown Sugar Latte',
         description: 'Latte with brown sugar',
@@ -151,7 +162,7 @@ export async function seedCoffees(prisma: any) {
         stock: 75,
       },
       {
-        categoryId: 4,
+        categoryId: resolveCategoryId(4),
         appType: AppType.COFFEE,
         name: 'Caramel Latte',
         description: 'Creamy caramel latte',
@@ -159,7 +170,7 @@ export async function seedCoffees(prisma: any) {
         stock: 70,
       },
       {
-        categoryId: 4,
+        categoryId: resolveCategoryId(4),
         appType: AppType.COFFEE,
         name: 'Hazelnut Cappuccino',
         description: 'Hazelnut flavored cappuccino',
@@ -167,7 +178,7 @@ export async function seedCoffees(prisma: any) {
         stock: 80,
       },
       {
-        categoryId: 4,
+        categoryId: resolveCategoryId(4),
         appType: AppType.COFFEE,
         name: 'Salted Caramel Coffee',
         description: 'Sweet and salty coffee',
@@ -178,7 +189,7 @@ export async function seedCoffees(prisma: any) {
       // Non Coffee (Category 5)
 
       {
-        categoryId: 5,
+        categoryId: resolveCategoryId(5),
         appType: AppType.COFFEE,
         name: 'Babycino',
         description: 'Steamed milk for kids',
@@ -186,7 +197,7 @@ export async function seedCoffees(prisma: any) {
         stock: 120,
       },
       {
-        categoryId: 5,
+        categoryId: resolveCategoryId(5),
         appType: AppType.COFFEE,
         name: 'Matcha Latte',
         description: 'Premium Japanese matcha',
@@ -194,7 +205,7 @@ export async function seedCoffees(prisma: any) {
         stock: 80,
       },
       {
-        categoryId: 5,
+        categoryId: resolveCategoryId(5),
         appType: AppType.COFFEE,
         name: 'Chocolate Latte',
         description: 'Rich chocolate drink',
@@ -205,7 +216,7 @@ export async function seedCoffees(prisma: any) {
       // Single Origin (Category 6)
 
       {
-        categoryId: 6,
+        categoryId: resolveCategoryId(6),
         appType: AppType.COFFEE,
         name: 'Ethiopia Yirgacheffe',
         description: 'Floral single origin coffee',
@@ -213,7 +224,7 @@ export async function seedCoffees(prisma: any) {
         stock: 40,
       },
       {
-        categoryId: 6,
+        categoryId: resolveCategoryId(6),
         appType: AppType.COFFEE,
         name: 'Colombia Supremo',
         description: 'Balanced Colombian coffee',
@@ -224,7 +235,7 @@ export async function seedCoffees(prisma: any) {
       // Seasonal Special (Category 7)
 
       {
-        categoryId: 7,
+        categoryId: resolveCategoryId(7),
         appType: AppType.COFFEE,
         name: 'Christmas Spice Latte',
         description: 'Festive holiday latte',
@@ -232,7 +243,7 @@ export async function seedCoffees(prisma: any) {
         stock: 30,
       },
       {
-        categoryId: 7,
+        categoryId: resolveCategoryId(7),
         appType: AppType.COFFEE,
         name: 'Summer Coconut Brew',
         description: 'Refreshing summer coffee',
@@ -240,7 +251,7 @@ export async function seedCoffees(prisma: any) {
         stock: 35,
       },
       {
-        categoryId: 7,
+        categoryId: resolveCategoryId(7),
         appType: AppType.COFFEE,
         name: 'Pumpkin Spice Latte',
         description: 'Seasonal pumpkin latte',
@@ -248,7 +259,7 @@ export async function seedCoffees(prisma: any) {
         stock: 25,
       },
       {
-        categoryId: 7,
+        categoryId: resolveCategoryId(7),
         appType: AppType.COFFEE,
         name: 'Winter Mocha',
         description: 'Warm chocolate mocha',
