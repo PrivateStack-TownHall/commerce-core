@@ -27,6 +27,7 @@ import {
   SwaggerBadRequest,
   SwaggerForbidden,
   SwaggerNotFound,
+  SwaggerCreated,
   SwaggerSuccess,
   SwaggerUnauthorized,
 } from '../common/swagger/swagger-response';
@@ -43,7 +44,7 @@ export class OrdersController {
     summary: 'Checkout Cart',
     description: 'Create order from current user cart items',
   })
-  @SwaggerSuccess({
+  @SwaggerCreated({
     message: 'Checkout successful',
     data: {
       id: 1,
@@ -93,7 +94,7 @@ export class OrdersController {
       items: [
         {
           id: 1,
-          productName: 'Espresso',
+          productName: 'Ribeye Steak',
           quantity: 2,
           price: 25000,
         },

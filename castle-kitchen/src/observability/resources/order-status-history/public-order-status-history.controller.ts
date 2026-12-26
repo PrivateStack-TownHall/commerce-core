@@ -32,10 +32,10 @@ export class PublicOrderStatusHistoryController {
         notes: 'Order created',
         order: {
           id: 1,
-          orderNumber: 'KB-1750000000000',
+          orderNumber: 'CK-1750000000000',
           user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
           items: [
-            { id: 1, productId: 1, product: { id: 1, name: 'Espresso', price: 25000 } },
+            { id: 1, productId: 1, product: { id: 1, name: 'Ribeye Steak', price: 25000 } },
           ],
           payments: [],
         },
@@ -61,10 +61,10 @@ export class PublicOrderStatusHistoryController {
       notes: 'Order created',
       order: {
         id: 1,
-        orderNumber: 'KB-1750000000000',
+        orderNumber: 'CK-1750000000000',
         user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
         items: [
-          { id: 1, productId: 1, product: { id: 1, name: 'Espresso', price: 25000 } },
+          { id: 1, productId: 1, product: { id: 1, name: 'Ribeye Steak', price: 25000 } },
         ],
         payments: [],
       },

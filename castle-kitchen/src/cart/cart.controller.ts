@@ -73,7 +73,7 @@ export class CartController {
         quantity: 2,
         product: {
           id: 1,
-          name: 'Espresso',
+          name: 'Ribeye Steak',
           price: 25000,
         },
       },

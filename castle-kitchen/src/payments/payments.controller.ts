@@ -28,6 +28,7 @@ import {
   SwaggerBadRequest,
   SwaggerForbidden,
   SwaggerNotFound,
+  SwaggerCreated,
   SwaggerSuccess,
   SwaggerUnauthorized,
 } from '../common/swagger/swagger-response';
@@ -47,7 +48,7 @@ export class PaymentsController {
   @ApiBody({
     type: CreatePaymentDto,
   })
-  @SwaggerSuccess({
+  @SwaggerCreated({
     message: 'Payment created successfully',
     data: {
       id: 1,
