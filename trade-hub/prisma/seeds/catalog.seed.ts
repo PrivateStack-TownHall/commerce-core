@@ -1,12 +1,23 @@
 import { AppType } from '@prisma/client';
 
 export async function seedCatalog(prisma: any) {
+  const existingProducts = await prisma.product.count({ where: { appType: AppType.ECOMMERCE } });
+  if (existingProducts > 0) return;
+
+  const categories = await prisma.category.findMany({
+    where: { appType: AppType.ECOMMERCE },
+    orderBy: { id: 'asc' },
+  });
+  if (!categories.length) return;
+  const catIndexMap: Record<number, number> = {"13":0,"14":1,"15":2,"16":3,"17":4};
+  const resolveCategoryId = (rawId: number) => categories[catIndexMap[rawId] % categories.length].id;
+
   await prisma.product.createMany({
     data: [
       // Electronics (Category 13)
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'Portable SSD',
         description: 'High-speed portable solid state drive',
@@ -15,7 +26,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'USB-C Hub',
         description: 'Multi-port USB-C expansion hub',
@@ -24,7 +35,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'Webcam Full HD',
         description: '1080p webcam for meetings and streaming',
@@ -33,7 +44,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'Power Bank 20000mAh',
         description: 'Fast charging portable power bank',
@@ -42,7 +53,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'Bluetooth Speaker',
         description: 'Portable wireless speaker',
@@ -51,7 +62,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 13,
+        categoryId: resolveCategoryId(13),
         appType: AppType.ECOMMERCE,
         name: 'Smart Plug',
         description: 'WiFi enabled smart plug',
@@ -62,7 +73,7 @@ export async function seedCatalog(prisma: any) {
       // Gaming (Category 14)
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'Gaming Keyboard',
         description: 'RGB mechanical gaming keyboard',
@@ -71,7 +82,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'Gaming Mouse',
         description: 'High precision gaming mouse',
@@ -80,7 +91,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'Gaming Headset',
         description: 'Surround sound gaming headset',
@@ -89,7 +100,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'RGB Mouse Pad',
         description: 'Extended RGB gaming mouse pad',
@@ -98,7 +109,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'Streaming Microphone',
         description: 'USB condenser microphone',
@@ -107,7 +118,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 14,
+        categoryId: resolveCategoryId(14),
         appType: AppType.ECOMMERCE,
         name: 'Mechanical Keyboard Pro',
         description: 'Premium hot-swappable keyboard',
@@ -118,7 +129,7 @@ export async function seedCatalog(prisma: any) {
       // Accessories (Category 15)
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'HDMI Cable',
         description: '4K Ultra HD HDMI cable',
@@ -127,7 +138,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'USB Cable',
         description: 'Fast charging USB cable',
@@ -136,7 +147,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'Laptop Sleeve',
         description: 'Protective laptop sleeve',
@@ -145,7 +156,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'Phone Stand',
         description: 'Adjustable phone stand',
@@ -154,7 +165,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'Cable Organizer',
         description: 'Desk cable management kit',
@@ -163,7 +174,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 15,
+        categoryId: resolveCategoryId(15),
         appType: AppType.ECOMMERCE,
         name: 'Laptop Stand',
         description: 'Ergonomic aluminum laptop stand',
@@ -174,7 +185,7 @@ export async function seedCatalog(prisma: any) {
       // Networking (Category 16)
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'WiFi Router',
         description: 'Dual-band wireless router',
@@ -183,7 +194,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'Mesh WiFi Node',
         description: 'Expand wireless network coverage',
@@ -192,7 +203,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'Network Switch',
         description: '8-port gigabit switch',
@@ -201,7 +212,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'Ethernet Cable',
         description: 'Cat6 network cable',
@@ -210,7 +221,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'USB Network Adapter',
         description: 'USB to Ethernet adapter',
@@ -219,7 +230,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 16,
+        categoryId: resolveCategoryId(16),
         appType: AppType.ECOMMERCE,
         name: 'Wireless Access Point',
         description: 'Business-grade access point',
@@ -230,7 +241,7 @@ export async function seedCatalog(prisma: any) {
       // Office (Category 17)
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Office Chair',
         description: 'Ergonomic office chair',
@@ -239,7 +250,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Desk Lamp',
         description: 'LED adjustable desk lamp',
@@ -248,7 +259,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Wireless Presenter',
         description: 'Presentation remote control',
@@ -257,7 +268,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Document Scanner',
         description: 'High-speed document scanner',
@@ -266,7 +277,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Monitor Arm',
         description: 'Adjustable monitor mount',
@@ -275,7 +286,7 @@ export async function seedCatalog(prisma: any) {
       },
 
       {
-        categoryId: 17,
+        categoryId: resolveCategoryId(17),
         appType: AppType.ECOMMERCE,
         name: 'Desk Organizer',
         description: 'Multi-compartment desk organizer',

@@ -5,6 +5,7 @@ import { seedCategories } from './seeds/categories.seed';
 import { seedCatalog } from './seeds/catalog.seed';
 import { seedCatalogImages } from './seeds/catalog-images.seed';
 import { seedReviews } from './seeds/reviews.seed';
+import { seedSampleOrderActivity } from './seeds/orders.seed';
 
 const prisma = new PrismaClient();
 
@@ -20,6 +21,8 @@ async function main() {
   await seedCatalogImages(prisma);
 
   await seedReviews(prisma);
+
+  await seedSampleOrderActivity(prisma);
 
   console.log('✅ Seeding Completed');
 }

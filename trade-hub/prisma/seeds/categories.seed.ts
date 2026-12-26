@@ -1,6 +1,9 @@
 import { AppType } from '@prisma/client';
 
 export async function seedCategories(prisma: any) {
+  const existingCategories = await prisma.category.count({ where: { appType: AppType.ECOMMERCE } });
+  if (existingCategories > 0) return;
+
   await prisma.category.createMany({
     data: [
       {

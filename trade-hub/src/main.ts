@@ -7,8 +7,11 @@ import { AppModule } from './app.module';
 
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { resolveDatabaseUrl } from './common/database/resolve-database-url';
 
 async function bootstrap() {
+  await resolveDatabaseUrl();
+
   const app = await NestFactory.create(AppModule);
 
   app.enableCors();
