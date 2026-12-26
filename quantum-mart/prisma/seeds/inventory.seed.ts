@@ -3,12 +3,23 @@
 import { AppType } from '@prisma/client';
 
 export async function seedInventory(prisma: any) {
+  const existingProducts = await prisma.product.count({ where: { appType: AppType.MART } });
+  if (existingProducts > 0) return;
+
+  const categories = await prisma.category.findMany({
+    where: { appType: AppType.MART },
+    orderBy: { id: 'asc' },
+  });
+  if (!categories.length) return;
+  const catIndexMap: Record<number, number> = {"23":0,"24":1,"25":2,"26":3,"27":4,"28":5,"29":6,"30":7,"31":8,"32":9};
+  const resolveCategoryId = (rawId: number) => categories[catIndexMap[rawId] % categories.length].id;
+
   await prisma.product.createMany({
     data: [
       // AI Devices (Category 23)
 
       {
-        categoryId: 23,
+        categoryId: resolveCategoryId(23),
         appType: AppType.MART,
         name: 'AI Smart Assistant',
         description:
@@ -17,7 +28,7 @@ export async function seedInventory(prisma: any) {
         stock: 50,
       },
       {
-        categoryId: 23,
+        categoryId: resolveCategoryId(23),
         appType: AppType.MART,
         name: 'AI Translation Earbuds',
         description: 'Real-time multilingual translation earbuds.',
@@ -25,7 +36,7 @@ export async function seedInventory(prisma: any) {
         stock: 70,
       },
       {
-        categoryId: 23,
+        categoryId: resolveCategoryId(23),
         appType: AppType.MART,
         name: 'AI Voice Recorder',
         description: 'Smart recorder with automatic transcription.',
@@ -36,7 +47,7 @@ export async function seedInventory(prisma: any) {
       // Smart Wearables (Category 24)
 
       {
-        categoryId: 24,
+        categoryId: resolveCategoryId(24),
         appType: AppType.MART,
         name: 'Quantum Smart Watch',
         description: 'Premium smartwatch with health tracking.',
@@ -44,7 +55,7 @@ export async function seedInventory(prisma: any) {
         stock: 40,
       },
       {
-        categoryId: 24,
+        categoryId: resolveCategoryId(24),
         appType: AppType.MART,
         name: 'Smart Ring Pro',
         description: 'Compact wearable with sleep and fitness monitoring.',
@@ -52,7 +63,7 @@ export async function seedInventory(prisma: any) {
         stock: 45,
       },
       {
-        categoryId: 24,
+        categoryId: resolveCategoryId(24),
         appType: AppType.MART,
         name: 'Health Tracking Band',
         description: 'Affordable fitness tracker with smart alerts.',
@@ -63,7 +74,7 @@ export async function seedInventory(prisma: any) {
       // VR & AR (Category 25)
 
       {
-        categoryId: 25,
+        categoryId: resolveCategoryId(25),
         appType: AppType.MART,
         name: 'VR Vision Headset',
         description: 'Immersive virtual reality headset.',
@@ -71,7 +82,7 @@ export async function seedInventory(prisma: any) {
         stock: 25,
       },
       {
-        categoryId: 25,
+        categoryId: resolveCategoryId(25),
         appType: AppType.MART,
         name: 'AR Smart Glasses',
         description: 'Augmented reality glasses for everyday use.',
@@ -79,7 +90,7 @@ export async function seedInventory(prisma: any) {
         stock: 20,
       },
       {
-        categoryId: 25,
+        categoryId: resolveCategoryId(25),
         appType: AppType.MART,
         name: 'Mixed Reality Explorer',
         description: 'Advanced mixed reality experience device.',
@@ -90,7 +101,7 @@ export async function seedInventory(prisma: any) {
       // Drones (Category 26)
 
       {
-        categoryId: 26,
+        categoryId: resolveCategoryId(26),
         appType: AppType.MART,
         name: 'Mini Camera Drone',
         description: 'Compact drone for beginners.',
@@ -98,7 +109,7 @@ export async function seedInventory(prisma: any) {
         stock: 35,
       },
       {
-        categoryId: 26,
+        categoryId: resolveCategoryId(26),
         appType: AppType.MART,
         name: 'Explorer Drone X',
         description: 'Long-range aerial exploration drone.',
@@ -106,7 +117,7 @@ export async function seedInventory(prisma: any) {
         stock: 20,
       },
       {
-        categoryId: 26,
+        categoryId: resolveCategoryId(26),
         appType: AppType.MART,
         name: 'Aerial Pro Drone',
         description: 'Professional drone with 4K camera.',
@@ -117,7 +128,7 @@ export async function seedInventory(prisma: any) {
       // Smart Home (Category 27)
 
       {
-        categoryId: 27,
+        categoryId: resolveCategoryId(27),
         appType: AppType.MART,
         name: 'Smart Security Camera',
         description: 'AI-powered home security monitoring.',
@@ -125,7 +136,7 @@ export async function seedInventory(prisma: any) {
         stock: 75,
       },
       {
-        categoryId: 27,
+        categoryId: resolveCategoryId(27),
         appType: AppType.MART,
         name: 'Smart Door Lock',
         description: 'Fingerprint and mobile app enabled lock.',
@@ -133,7 +144,7 @@ export async function seedInventory(prisma: any) {
         stock: 40,
       },
       {
-        categoryId: 27,
+        categoryId: resolveCategoryId(27),
         appType: AppType.MART,
         name: 'Smart Home Hub',
         description: 'Central control hub for smart devices.',
@@ -144,7 +155,7 @@ export async function seedInventory(prisma: any) {
       // Robotics (Category 28)
 
       {
-        categoryId: 28,
+        categoryId: resolveCategoryId(28),
         appType: AppType.MART,
         name: 'Home Service Robot',
         description: 'AI assistant robot for home tasks.',
@@ -152,7 +163,7 @@ export async function seedInventory(prisma: any) {
         stock: 8,
       },
       {
-        categoryId: 28,
+        categoryId: resolveCategoryId(28),
         appType: AppType.MART,
         name: 'Robot Vacuum Pro',
         description: 'Autonomous smart cleaning robot.',
@@ -160,7 +171,7 @@ export async function seedInventory(prisma: any) {
         stock: 30,
       },
       {
-        categoryId: 28,
+        categoryId: resolveCategoryId(28),
         appType: AppType.MART,
         name: 'AI Pet Companion',
         description: 'Interactive robotic pet companion.',
@@ -171,7 +182,7 @@ export async function seedInventory(prisma: any) {
       // Productivity Tech (Category 29)
 
       {
-        categoryId: 29,
+        categoryId: resolveCategoryId(29),
         appType: AppType.MART,
         name: 'Portable Smart Display',
         description: 'Portable touchscreen productivity device.',
@@ -179,7 +190,7 @@ export async function seedInventory(prisma: any) {
         stock: 25,
       },
       {
-        categoryId: 29,
+        categoryId: resolveCategoryId(29),
         appType: AppType.MART,
         name: 'Digital Note Tablet',
         description: 'Paperless writing and note-taking tablet.',
@@ -190,7 +201,7 @@ export async function seedInventory(prisma: any) {
       // Future Gadgets (Category 30)
 
       {
-        categoryId: 30,
+        categoryId: resolveCategoryId(30),
         appType: AppType.MART,
         name: 'Pocket Projector',
         description: 'Portable projector for work and entertainment.',
@@ -198,7 +209,7 @@ export async function seedInventory(prisma: any) {
         stock: 35,
       },
       {
-        categoryId: 30,
+        categoryId: resolveCategoryId(30),
         appType: AppType.MART,
         name: 'Smart Air Purifier',
         description: 'Connected air purifier with AI optimization.',
@@ -209,7 +220,7 @@ export async function seedInventory(prisma: any) {
       // Gaming Tech (Category 31)
 
       {
-        categoryId: 31,
+        categoryId: resolveCategoryId(31),
         appType: AppType.MART,
         name: 'RGB Gaming Keyboard',
         description: 'Mechanical keyboard with RGB lighting.',
@@ -217,7 +228,7 @@ export async function seedInventory(prisma: any) {
         stock: 60,
       },
       {
-        categoryId: 31,
+        categoryId: resolveCategoryId(31),
         appType: AppType.MART,
         name: 'Ultra Gaming Mouse',
         description: 'Precision gaming mouse for esports.',
@@ -228,7 +239,7 @@ export async function seedInventory(prisma: any) {
       // Creator Tech (Category 32)
 
       {
-        categoryId: 32,
+        categoryId: resolveCategoryId(32),
         appType: AppType.MART,
         name: '4K Creator Webcam',
         description: 'Ultra HD webcam for content creators.',
@@ -236,7 +247,7 @@ export async function seedInventory(prisma: any) {
         stock: 50,
       },
       {
-        categoryId: 32,
+        categoryId: resolveCategoryId(32),
         appType: AppType.MART,
         name: 'Studio USB Microphone',
         description: 'Professional USB microphone for streaming.',
@@ -244,7 +255,7 @@ export async function seedInventory(prisma: any) {
         stock: 35,
       },
       {
-        categoryId: 32,
+        categoryId: resolveCategoryId(32),
         appType: AppType.MART,
         name: 'Creator Lighting Kit',
         description: 'Portable lighting kit for video production.',

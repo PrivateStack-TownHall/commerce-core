@@ -1,259 +1,272 @@
+import { AppType } from '@prisma/client';
+
 // reviews.seed.ts
 
 export async function seedReviews(prisma: any) {
+  const products = await prisma.product.findMany({
+    where: { appType: AppType.MART },
+    orderBy: { id: 'asc' },
+  });
+  const users = await prisma.user.findMany({ orderBy: { id: 'asc' } });
+  if (!products.length || !users.length) return;
+  const prodIndexMap: Record<number, number> = {"95":0,"96":1,"97":2,"98":3,"99":4,"100":5,"101":6,"102":7,"103":8,"104":9,"105":10,"106":11,"107":12,"108":13,"109":14,"110":15,"111":16,"112":17,"113":18,"114":19,"115":20,"116":21,"117":22,"118":23,"119":24,"120":25,"121":26};
+  const userIndexMap: Record<number, number> = {"20":0,"21":1,"22":2,"23":3,"24":4};
+  const resolveProductId = (rawId: number) => products[prodIndexMap[rawId] % products.length].id;
+  const resolveUserId = (rawId: number) => users[userIndexMap[rawId] % users.length].id;
+
   await prisma.review.createMany({
     data: [
       {
-        userId: 20,
-        productId: 95,
+        userId: resolveUserId(20),
+        productId: resolveProductId(95),
         rating: 5,
         comment: 'AI Smart Assistant exceeded my expectations.',
       },
       {
-        userId: 21,
-        productId: 95,
+        userId: resolveUserId(21),
+        productId: resolveProductId(95),
         rating: 4,
         comment: 'Useful AI features and easy setup.',
       },
 
       {
-        userId: 22,
-        productId: 96,
+        userId: resolveUserId(22),
+        productId: resolveProductId(96),
         rating: 5,
         comment: 'Translation quality is surprisingly accurate.',
       },
 
       {
-        userId: 23,
-        productId: 97,
+        userId: resolveUserId(23),
+        productId: resolveProductId(97),
         rating: 4,
         comment: 'Great recorder for meetings and interviews.',
       },
       {
-        userId: 24,
-        productId: 97,
+        userId: resolveUserId(24),
+        productId: resolveProductId(97),
         rating: 5,
         comment: 'Automatic transcription saves a lot of time.',
       },
 
       {
-        userId: 20,
-        productId: 98,
+        userId: resolveUserId(20),
+        productId: resolveProductId(98),
         rating: 5,
         comment: 'Premium smartwatch with excellent battery life.',
       },
 
       {
-        userId: 21,
-        productId: 99,
+        userId: resolveUserId(21),
+        productId: resolveProductId(99),
         rating: 4,
         comment: 'Comfortable and lightweight smart ring.',
       },
       {
-        userId: 22,
-        productId: 99,
+        userId: resolveUserId(22),
+        productId: resolveProductId(99),
         rating: 5,
         comment: 'Sleep tracking works really well.',
       },
 
       {
-        userId: 23,
-        productId: 100,
+        userId: resolveUserId(23),
+        productId: resolveProductId(100),
         rating: 4,
         comment: 'Affordable fitness tracker with solid features.',
       },
 
       {
-        userId: 24,
-        productId: 101,
+        userId: resolveUserId(24),
+        productId: resolveProductId(101),
         rating: 5,
         comment: 'VR experience feels incredibly immersive.',
       },
       {
-        userId: 20,
-        productId: 101,
+        userId: resolveUserId(20),
+        productId: resolveProductId(101),
         rating: 4,
         comment: 'Very comfortable for long gaming sessions.',
       },
 
       {
-        userId: 21,
-        productId: 102,
+        userId: resolveUserId(21),
+        productId: resolveProductId(102),
         rating: 5,
         comment: 'AR Smart Glasses feel like the future.',
       },
 
       {
-        userId: 22,
-        productId: 103,
+        userId: resolveUserId(22),
+        productId: resolveProductId(103),
         rating: 4,
         comment: 'Mixed reality features are impressive.',
       },
       {
-        userId: 23,
-        productId: 103,
+        userId: resolveUserId(23),
+        productId: resolveProductId(103),
         rating: 5,
         comment: 'Excellent performance and display quality.',
       },
 
       {
-        userId: 24,
-        productId: 104,
+        userId: resolveUserId(24),
+        productId: resolveProductId(104),
         rating: 5,
         comment: 'Perfect starter drone with stable controls.',
       },
 
       {
-        userId: 20,
-        productId: 105,
+        userId: resolveUserId(20),
+        productId: resolveProductId(105),
         rating: 4,
         comment: 'Long flight time and smooth navigation.',
       },
       {
-        userId: 21,
-        productId: 105,
+        userId: resolveUserId(21),
+        productId: resolveProductId(105),
         rating: 5,
         comment: 'Great drone for outdoor adventures.',
       },
 
       {
-        userId: 22,
-        productId: 106,
+        userId: resolveUserId(22),
+        productId: resolveProductId(106),
         rating: 5,
         comment: 'Professional quality aerial footage.',
       },
 
       {
-        userId: 23,
-        productId: 107,
+        userId: resolveUserId(23),
+        productId: resolveProductId(107),
         rating: 4,
         comment: 'Camera quality is crystal clear.',
       },
       {
-        userId: 24,
-        productId: 107,
+        userId: resolveUserId(24),
+        productId: resolveProductId(107),
         rating: 5,
         comment: 'Easy to install and configure.',
       },
 
       {
-        userId: 20,
-        productId: 108,
+        userId: resolveUserId(20),
+        productId: resolveProductId(108),
         rating: 5,
         comment: 'Fingerprint unlock works flawlessly.',
       },
 
       {
-        userId: 21,
-        productId: 109,
+        userId: resolveUserId(21),
+        productId: resolveProductId(109),
         rating: 4,
         comment: 'Excellent smart home integration.',
       },
       {
-        userId: 22,
-        productId: 109,
+        userId: resolveUserId(22),
+        productId: resolveProductId(109),
         rating: 5,
         comment: 'Connects all my devices perfectly.',
       },
 
       {
-        userId: 23,
-        productId: 110,
+        userId: resolveUserId(23),
+        productId: resolveProductId(110),
         rating: 5,
         comment: 'Amazing home robot with smart features.',
       },
 
       {
-        userId: 24,
-        productId: 111,
+        userId: resolveUserId(24),
+        productId: resolveProductId(111),
         rating: 4,
         comment: 'Keeps my apartment spotless.',
       },
       {
-        userId: 20,
-        productId: 111,
+        userId: resolveUserId(20),
+        productId: resolveProductId(111),
         rating: 5,
         comment: 'Best robot vacuum I have owned.',
       },
 
       {
-        userId: 21,
-        productId: 112,
+        userId: resolveUserId(21),
+        productId: resolveProductId(112),
         rating: 4,
         comment: 'Fun robotic companion for the family.',
       },
 
       {
-        userId: 22,
-        productId: 113,
+        userId: resolveUserId(22),
+        productId: resolveProductId(113),
         rating: 5,
         comment: 'Perfect portable display for remote work.',
       },
       {
-        userId: 23,
-        productId: 113,
+        userId: resolveUserId(23),
+        productId: resolveProductId(113),
         rating: 4,
         comment: 'Lightweight and easy to carry.',
       },
 
       {
-        userId: 24,
-        productId: 114,
+        userId: resolveUserId(24),
+        productId: resolveProductId(114),
         rating: 5,
         comment: 'Feels like writing on real paper.',
       },
 
       {
-        userId: 20,
-        productId: 115,
+        userId: resolveUserId(20),
+        productId: resolveProductId(115),
         rating: 4,
         comment: 'Pocket projector is surprisingly bright.',
       },
       {
-        userId: 21,
-        productId: 115,
+        userId: resolveUserId(21),
+        productId: resolveProductId(115),
         rating: 5,
         comment: 'Great for presentations and movies.',
       },
 
       {
-        userId: 22,
-        productId: 116,
+        userId: resolveUserId(22),
+        productId: resolveProductId(116),
         rating: 4,
         comment: 'Noticeable improvement in air quality.',
       },
 
       {
-        userId: 23,
-        productId: 117,
+        userId: resolveUserId(23),
+        productId: resolveProductId(117),
         rating: 5,
         comment: 'Mechanical keys feel amazing.',
       },
 
       {
-        userId: 24,
-        productId: 118,
+        userId: resolveUserId(24),
+        productId: resolveProductId(118),
         rating: 4,
         comment: 'Responsive mouse with great accuracy.',
       },
 
       {
-        userId: 20,
-        productId: 119,
+        userId: resolveUserId(20),
+        productId: resolveProductId(119),
         rating: 5,
         comment: 'Excellent webcam for content creation.',
       },
 
       {
-        userId: 21,
-        productId: 120,
+        userId: resolveUserId(21),
+        productId: resolveProductId(120),
         rating: 5,
         comment: 'Studio quality audio for streaming.',
       },
 
       {
-        userId: 22,
-        productId: 121,
+        userId: resolveUserId(22),
+        productId: resolveProductId(121),
         rating: 4,
         comment: 'Lighting kit is compact and powerful.',
       },
