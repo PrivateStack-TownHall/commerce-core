@@ -70,7 +70,7 @@ export class FavoritesController {
         productId: 1,
         product: {
           id: 1,
-          name: 'Espresso',
+          name: 'Wireless Mouse',
           price: 25000,
         },
       },

@@ -31,8 +31,8 @@ export class PublicCartController {
         user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
         product: {
           id: 1,
-          name: 'Espresso',
-          description: 'Strong espresso shot',
+          name: 'Wireless Mouse',
+          description: 'Ergonomic wireless mouse with USB-C charging',
           price: 25000,
           stock: 100,
           isActive: true,
@@ -60,8 +60,8 @@ export class PublicCartController {
       user: { id: 1, fullName: 'John Smith', email: 'john@example.com', role: 'CUSTOMER' },
       product: {
         id: 1,
-        name: 'Espresso',
-        description: 'Strong espresso shot',
+        name: 'Wireless Mouse',
+        description: 'Ergonomic wireless mouse with USB-C charging',
         price: 25000,
         stock: 100,
         isActive: true,

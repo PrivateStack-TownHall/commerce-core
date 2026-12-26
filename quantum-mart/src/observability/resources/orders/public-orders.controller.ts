@@ -25,7 +25,7 @@ export class PublicOrdersController {
     data: [
       {
         id: 1,
-        orderNumber: 'KB-1750000000000',
+        orderNumber: 'QM-1750000000000',
         userId: 1,
         totalAmount: 50000,
         status: 'PENDING',
@@ -34,11 +34,11 @@ export class PublicOrdersController {
           {
             id: 1,
             productId: 1,
-            productName: 'Espresso',
+            productName: 'Wireless Mouse',
             price: 25000,
             quantity: 2,
             subtotal: 50000,
-            product: { id: 1, name: 'Espresso', price: 25000 },
+            product: { id: 1, name: 'Wireless Mouse', price: 25000 },
           },
         ],
         payments: [],
@@ -62,7 +62,7 @@ export class PublicOrdersController {
     success: true,
     data: {
       id: 1,
-      orderNumber: 'KB-1750000000000',
+      orderNumber: 'QM-1750000000000',
       userId: 1,
       totalAmount: 50000,
       status: 'PENDING',
@@ -71,11 +71,11 @@ export class PublicOrdersController {
         {
           id: 1,
           productId: 1,
-          productName: 'Espresso',
+          productName: 'Wireless Mouse',
           price: 25000,
           quantity: 2,
           subtotal: 50000,
-          product: { id: 1, name: 'Espresso', price: 25000 },
+          product: { id: 1, name: 'Wireless Mouse', price: 25000 },
         },
       ],
       payments: [],
