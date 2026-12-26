@@ -1,5 +1,4 @@
 import { applyDecorators } from '@nestjs/common';
-
 import {
   ApiBadRequestResponse,
   ApiConflictResponse,
@@ -11,21 +10,33 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
-export function SwaggerSuccess(example: any) {
+function withSuccessEnvelope(example: unknown) {
+  if (
+    example &&
+    typeof example === 'object' &&
+    !Array.isArray(example) &&
+    !('success' in example)
+  ) {
+    return { success: true, ...(example as Record<string, unknown>) };
+  }
+  return example;
+}
+
+export function SwaggerSuccess(example: unknown) {
   return applyDecorators(
     ApiOkResponse({
       schema: {
-        example,
+        example: withSuccessEnvelope(example),
       },
     }),
   );
 }
 
-export function SwaggerCreated(example: any) {
+export function SwaggerCreated(example: unknown) {
   return applyDecorators(
     ApiCreatedResponse({
       schema: {
-        example,
+        example: withSuccessEnvelope(example),
       },
     }),
   );
