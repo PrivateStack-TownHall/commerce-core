@@ -119,7 +119,10 @@ export class OrdersService {
 
     return {
       message: 'Checkout successful',
-      data: result,
+      data: {
+        ...result,
+        totalAmount: Number(result.totalAmount),
+      },
     };
   }
 
