@@ -3,10 +3,21 @@
 import { AppType } from '@prisma/client';
 
 export async function seedBurgers(prisma: any) {
+  const existingProducts = await prisma.product.count({ where: { appType: AppType.BURGER } });
+  if (existingProducts > 0) return;
+
+  const categories = await prisma.category.findMany({
+    where: { appType: AppType.BURGER },
+    orderBy: { id: 'asc' },
+  });
+  if (!categories.length) return;
+  const catIndexMap: Record<number, number> = {"18":0,"19":1,"20":2,"21":3,"22":4};
+  const resolveCategoryId = (rawId: number) => categories[catIndexMap[rawId] % categories.length].id;
+
   await prisma.product.createMany({
     data: [
       {
-        categoryId: 18,
+        categoryId: resolveCategoryId(18),
         appType: AppType.BURGER,
         name: 'Classic Beef Burger',
         description: 'Classic grilled beef burger',
@@ -14,7 +25,7 @@ export async function seedBurgers(prisma: any) {
         stock: 100,
       },
       {
-        categoryId: 18,
+        categoryId: resolveCategoryId(18),
         appType: AppType.BURGER,
         name: 'Double Beef Burger',
         description: 'Double beef patty burger',
@@ -23,7 +34,7 @@ export async function seedBurgers(prisma: any) {
       },
 
       {
-        categoryId: 19,
+        categoryId: resolveCategoryId(19),
         appType: AppType.BURGER,
         name: 'Crispy Chicken Burger',
         description: 'Crispy fried chicken burger',
@@ -31,7 +42,7 @@ export async function seedBurgers(prisma: any) {
         stock: 120,
       },
       {
-        categoryId: 19,
+        categoryId: resolveCategoryId(19),
         appType: AppType.BURGER,
         name: 'Spicy Chicken Burger',
         description: 'Spicy chicken fillet burger',
@@ -40,7 +51,7 @@ export async function seedBurgers(prisma: any) {
       },
 
       {
-        categoryId: 20,
+        categoryId: resolveCategoryId(20),
         appType: AppType.BURGER,
         name: 'Double Cheese Burger',
         description: 'Double cheddar cheese burger',
@@ -48,7 +59,7 @@ export async function seedBurgers(prisma: any) {
         stock: 110,
       },
       {
-        categoryId: 20,
+        categoryId: resolveCategoryId(20),
         appType: AppType.BURGER,
         name: 'Triple Cheese Burger',
         description: 'Triple cheese explosion',
@@ -57,7 +68,7 @@ export async function seedBurgers(prisma: any) {
       },
 
       {
-        categoryId: 21,
+        categoryId: resolveCategoryId(21),
         appType: AppType.BURGER,
         name: 'BBQ Bacon Burger',
         description: 'BBQ sauce with crispy bacon',
@@ -65,7 +76,7 @@ export async function seedBurgers(prisma: any) {
         stock: 60,
       },
       {
-        categoryId: 21,
+        categoryId: resolveCategoryId(21),
         appType: AppType.BURGER,
         name: 'Smoky BBQ Burger',
         description: 'Smoky grilled BBQ burger',
@@ -74,7 +85,7 @@ export async function seedBurgers(prisma: any) {
       },
 
       {
-        categoryId: 22,
+        categoryId: resolveCategoryId(22),
         appType: AppType.BURGER,
         name: 'Byte Burger Signature',
         description: 'House signature burger',
@@ -82,7 +93,7 @@ export async function seedBurgers(prisma: any) {
         stock: 50,
       },
       {
-        categoryId: 22,
+        categoryId: resolveCategoryId(22),
         appType: AppType.BURGER,
         name: 'Mega Byte Burger',
         description: 'Largest burger on the menu',
