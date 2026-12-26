@@ -1,6 +1,17 @@
 import { AppType } from '@prisma/client';
 
 export async function seedMenu(prisma: any) {
+  const existingProducts = await prisma.product.count({ where: { appType: AppType.RESTAURANT } });
+  if (existingProducts > 0) return;
+
+  const categories = await prisma.category.findMany({
+    where: { appType: AppType.RESTAURANT },
+    orderBy: { id: 'asc' },
+  });
+  if (!categories.length) return;
+  const catIndexMap: Record<number, number> = {"8":0,"9":1,"10":2,"11":3};
+  const resolveCategoryId = (rawId: number) => categories[catIndexMap[rawId] % categories.length].id;
+
   await prisma.product.createMany({
     data: [
       // =========================
@@ -9,7 +20,7 @@ export async function seedMenu(prisma: any) {
       // =========================
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Sirloin Steak',
         description: 'Juicy grilled sirloin steak',
@@ -18,7 +29,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Rib Eye Steak',
         description: 'Tender rib eye steak',
@@ -27,7 +38,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Tenderloin Steak',
         description: 'Premium tenderloin cut',
@@ -36,7 +47,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'T-Bone Steak',
         description: 'Classic bone-in steak',
@@ -45,7 +56,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Wagyu Steak',
         description: 'Premium Japanese wagyu beef',
@@ -54,7 +65,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Tomahawk Steak',
         description: 'Large bone-in rib steak',
@@ -63,7 +74,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Porterhouse Steak',
         description: 'Premium porterhouse cut',
@@ -72,7 +83,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'New York Strip Steak',
         description: 'Classic striploin steak',
@@ -81,7 +92,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Flank Steak',
         description: 'Flavorful flank steak',
@@ -90,7 +101,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 8,
+        categoryId: resolveCategoryId(8),
         appType: AppType.RESTAURANT,
         name: 'Skirt Steak',
         description: 'Tender grilled skirt steak',
@@ -104,7 +115,7 @@ export async function seedMenu(prisma: any) {
       // =========================
 
       {
-        categoryId: 9,
+        categoryId: resolveCategoryId(9),
         appType: AppType.RESTAURANT,
         name: 'Coca Cola',
         description: 'Refreshing cold soft drink',
@@ -113,7 +124,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 9,
+        categoryId: resolveCategoryId(9),
         appType: AppType.RESTAURANT,
         name: 'Lemon Tea',
         description: 'Fresh brewed lemon tea',
@@ -122,7 +133,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 9,
+        categoryId: resolveCategoryId(9),
         appType: AppType.RESTAURANT,
         name: 'Iced Coffee',
         description: 'Chilled premium coffee',
@@ -131,7 +142,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 9,
+        categoryId: resolveCategoryId(9),
         appType: AppType.RESTAURANT,
         name: 'Mineral Water',
         description: 'Pure bottled water',
@@ -140,7 +151,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 9,
+        categoryId: resolveCategoryId(9),
         appType: AppType.RESTAURANT,
         name: 'Orange Juice',
         description: 'Freshly squeezed orange juice',
@@ -154,7 +165,7 @@ export async function seedMenu(prisma: any) {
       // =========================
 
       {
-        categoryId: 10,
+        categoryId: resolveCategoryId(10),
         appType: AppType.RESTAURANT,
         name: 'Chocolate Lava Cake',
         description: 'Warm chocolate cake with molten center',
@@ -163,7 +174,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 10,
+        categoryId: resolveCategoryId(10),
         appType: AppType.RESTAURANT,
         name: 'Cheesecake',
         description: 'Classic creamy cheesecake',
@@ -172,7 +183,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 10,
+        categoryId: resolveCategoryId(10),
         appType: AppType.RESTAURANT,
         name: 'Vanilla Ice Cream',
         description: 'Premium vanilla ice cream',
@@ -181,7 +192,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 10,
+        categoryId: resolveCategoryId(10),
         appType: AppType.RESTAURANT,
         name: 'Brownie Sundae',
         description: 'Chocolate brownie with ice cream',
@@ -190,7 +201,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 10,
+        categoryId: resolveCategoryId(10),
         appType: AppType.RESTAURANT,
         name: 'Tiramisu',
         description: 'Classic Italian dessert',
@@ -204,7 +215,7 @@ export async function seedMenu(prisma: any) {
       // =========================
 
       {
-        categoryId: 11,
+        categoryId: resolveCategoryId(11),
         appType: AppType.RESTAURANT,
         name: 'French Fries',
         description: 'Crispy golden fries',
@@ -213,7 +224,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 11,
+        categoryId: resolveCategoryId(11),
         appType: AppType.RESTAURANT,
         name: 'Mashed Potato',
         description: 'Creamy mashed potatoes',
@@ -222,7 +233,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 11,
+        categoryId: resolveCategoryId(11),
         appType: AppType.RESTAURANT,
         name: 'Onion Rings',
         description: 'Crispy onion rings',
@@ -231,7 +242,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 11,
+        categoryId: resolveCategoryId(11),
         appType: AppType.RESTAURANT,
         name: 'Grilled Vegetables',
         description: 'Seasonal grilled vegetables',
@@ -240,7 +251,7 @@ export async function seedMenu(prisma: any) {
       },
 
       {
-        categoryId: 11,
+        categoryId: resolveCategoryId(11),
         appType: AppType.RESTAURANT,
         name: 'Garlic Bread',
         description: 'Toasted garlic bread',
