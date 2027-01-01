@@ -1,7 +1,7 @@
 # Commerce Core
 
 <p align="center">
-  <img src="./banner-bcsc.png" alt="Commerce Core Banner" width="100%">
+  <img src="./banner-commerce-core.png" alt="Commerce Core — Kings Brew, Castle Kitchen, Trade Hub, Byte Burger and Quantum Mart" width="100%">
 </p>
 
 <p align="center">
@@ -12,11 +12,11 @@
 
 ## Overview
 
-**Commerce Core** is a suite of five domain-specific commerce and ordering backend APIs built on a unified **NestJS + TypeScript + Prisma + PostgreSQL** architecture.
+**Commerce Core** provides five independently runnable APIs for coffee shops, restaurants, online marketplaces, burger shops and retail stores. Each API exposes its own catalog and uses the same ordering workflow.
 
-All five applications share the same 12-model PostgreSQL schema and core commerce workflows — authentication, RBAC, catalog management, favorites, shopping cart, checkout, orders, payments, reviews, order status tracking, audit logging, and observability — while exposing domain-tailored routes and seed data scoped by `APP_TYPE`.
+Customers can search a catalog, save favorites, manage a cart, check out, record a payment and review products. Administrators manage catalog data and update order and payment statuses. The APIs share a PostgreSQL schema and use `APP_TYPE` to scope catalog records to each domain.
 
-> **Note on ecosystem split:** Non-commerce backend apps (forum, social media, HR, library, and warehouse) live in [`PrivateStack-TownHall/operations-core`](https://github.com/PrivateStack-TownHall/operations-core), and reusable starter templates live in [`PrivateStack-TownHall/api-core_templates`](https://github.com/PrivateStack-TownHall/api-core_templates).
+For forums, social posts, HR, libraries and warehouse inventory, see [Operations Core](https://github.com/PrivateStack-TownHall/operations-core). Reusable starter projects are available in [API Core Templates](https://github.com/PrivateStack-TownHall/api-core_templates).
 
 ---
 
@@ -40,9 +40,10 @@ Each app defaults to `PORT=3000` (override via `.env` when running multiple apps
 - **Authentication & RBAC:** JWT Bearer authentication (`@nestjs/jwt`, `passport-jwt`), `bcrypt` password hashing, and role-based access control (`ADMIN` / `CUSTOMER`) via `RolesGuard` and `@Roles()`.
 - **Core Commerce Workflows:**
   - Auth: `POST /auth/register`, `POST /auth/login`, `GET /auth/me`
-  - Catalog: domain-specific categories, items/products, and images (scoped by `APP_TYPE`)
-  - Customer & Orders: `/favorites`, `/cart`, `/orders` (`POST /orders/checkout`, status updates), `/order-status-history`, `/payments`, `/reviews`
-  - Governance: `/audit-logs`
+  - Catalog: browse categories, products and images. Use `search`, `categoryId`, `page` and `limit` to filter and paginate results.
+  - Shopping: manage `/favorites` and `/cart`, then submit `POST /orders/checkout` to create an order from the current cart.
+  - Orders and payments: read `/orders`, record a payment at `/payments` and submit product reviews at `/reviews`. Administrators can update statuses and inspect `/order-status-history`.
+  - Audit records: `/audit-logs`.
 - **Observability & Public Read Endpoints:**
   - `GET /health`, `GET /stats`, `GET /activities`, `GET /monitoring`
   - Read-only `/public/cart`, `/public/favorites`, `/public/orders`, `/public/order-status-history`, `/public/payments`
@@ -68,7 +69,7 @@ All five applications share an identical **12-model** `prisma/schema.prisma` tar
 
 ### Prerequisites
 
-- Node.js (LTS) and npm
+- Node.js 20 or later and npm
 - PostgreSQL (Neon or local PostgreSQL on port `1000` for fallback)
 
 ### Run an Application
@@ -110,7 +111,7 @@ Open Swagger UI at `http://localhost:3000/api` (or your configured `PORT`).
 
 ## Seeded Demo Accounts
 
-Running `npm run db:seed` populates sample categories, products, images, and users (default password for all seeded accounts: `123`):
+For a disposable development database, running `npm run db:seed` populates sample categories, products, images, and users (default password for all seeded accounts: `123`):
 
 | App | Admin Account(s) | Sample Customer Account(s) |
 | --- | --- | --- |
@@ -155,6 +156,6 @@ commerce-core/
 ├── kings-brew/         # Coffee ordering API (APP_TYPE=COFFEE)
 ├── quantum-mart/       # Retail mart e-commerce API (APP_TYPE=MART)
 ├── trade-hub/          # E-commerce marketplace API (APP_TYPE=ECOMMERCE)
-├── banner-bcsc.png
+├── banner-commerce-core.png
 └── README.md
 ```
